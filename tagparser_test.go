@@ -40,3 +40,13 @@ func TestTagParser(t *testing.T) {
 		t.Fatal("error")
 	}
 }
+
+func TestHasSkipsEmbeddedNames(t *testing.T) {
+	tag := StructTag(`name:"measure-percent" desc:"measure target percentage" default:50`)
+	if tag.Has("arg") {
+		t.Fatal("target should not define an arg tag")
+	}
+	if !StructTag(string(tag) + ` arg:"percent"`).Has("arg") {
+		t.Fatal("expected to find the later arg tag")
+	}
+}
